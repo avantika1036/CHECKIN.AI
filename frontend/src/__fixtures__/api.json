@@ -1,0 +1,1152 @@
+{
+ "dashboard_admin": {
+  "generated_at": "2026-10-04T18:07:45.921407+00:00",
+  "timezone": "Asia/Kolkata",
+  "overstay_minutes": 180,
+  "today": {
+   "registered": 7,
+   "inside": 3,
+   "pending": 1,
+   "left": 2,
+   "rejected": 1,
+   "returning": 0,
+   "blocked_attempts": 1,
+   "avg_minutes": 60
+  },
+  "inside": [
+   {
+    "id": "5a1e63ac-57be-4ebd-8584-73e8844de5c0",
+    "visitor": "Asha Rani",
+    "phone": "+919800000001",
+    "host": "Dr. Naveen Aggarwal",
+    "purpose": "project discussion",
+    "status": "checked_in",
+    "arrived_at": "2026-10-04T14:47:44.593718+00:00",
+    "checked_out_at": null,
+    "warnings": [],
+    "decided_by": null,
+    "decided_at": null,
+    "minutes": 200,
+    "overstay": true
+   },
+   {
+    "id": "b9a0317c-d172-410b-bf1c-861321f683a2",
+    "visitor": "Bikram Singh",
+    "phone": "+919800000002",
+    "host": "Prof. Sunita Verma",
+    "purpose": "admission enquiry",
+    "status": "checked_in",
+    "arrived_at": "2026-10-04T17:47:44.593718+00:00",
+    "checked_out_at": null,
+    "warnings": [],
+    "decided_by": null,
+    "decided_at": null,
+    "minutes": 20,
+    "overstay": false
+   },
+   {
+    "id": "17d92ca9-6dfc-493d-8ea3-101549ac6908",
+    "visitor": "Farid Khan",
+    "phone": "+919800000006",
+    "host": "Mr. Harpreet Singh",
+    "purpose": "press interview",
+    "status": "checked_in",
+    "arrived_at": "2026-10-04T17:59:44.593718+00:00",
+    "checked_out_at": null,
+    "warnings": [
+     "Outside visiting hours (08:00-18:00): admin approval needed"
+    ],
+    "decided_by": "admin_uiet",
+    "decided_at": "2026-10-04T18:07:45.011794+00:00",
+    "minutes": 8,
+    "overstay": false
+   }
+  ],
+  "pending": [
+   {
+    "id": "54402b7c-85f9-4762-9f8b-1d206c4a4cc1",
+    "visitor": "Chetan Das",
+    "phone": "+919800000003",
+    "host": "Dr. Naveen Aggarwal",
+    "purpose": "vendor demo",
+    "status": "pending_approval",
+    "arrived_at": "2026-10-04T17:57:44.593718+00:00",
+    "checked_out_at": null,
+    "warnings": [
+     "Outside visiting hours (08:00-18:00): admin approval needed"
+    ],
+    "decided_by": null,
+    "decided_at": null,
+    "minutes": 10,
+    "overstay": false
+   }
+  ],
+  "overstaying": [
+   {
+    "id": "5a1e63ac-57be-4ebd-8584-73e8844de5c0",
+    "visitor": "Asha Rani",
+    "phone": "+919800000001",
+    "host": "Dr. Naveen Aggarwal",
+    "purpose": "project discussion",
+    "status": "checked_in",
+    "arrived_at": "2026-10-04T14:47:44.593718+00:00",
+    "checked_out_at": null,
+    "warnings": [],
+    "decided_by": null,
+    "decided_at": null,
+    "minutes": 200,
+    "overstay": true
+   }
+  ],
+  "recent": [
+   {
+    "id": "1a72b769-592f-4194-b227-4065ced02b78",
+    "visitor": "Gita Pal",
+    "phone": "+919800000007",
+    "host": "Mr. Harpreet Singh",
+    "purpose": "sales call",
+    "status": "rejected",
+    "arrived_at": "2026-10-04T18:00:44.593718+00:00",
+    "checked_out_at": null,
+    "warnings": [
+     "Outside visiting hours (08:00-18:00): admin approval needed"
+    ],
+    "decided_by": "admin_uiet",
+    "decided_at": "2026-10-04T18:07:45.015404+00:00",
+    "minutes": 7,
+    "overstay": false
+   },
+   {
+    "id": "17d92ca9-6dfc-493d-8ea3-101549ac6908",
+    "visitor": "Farid Khan",
+    "phone": "+919800000006",
+    "host": "Mr. Harpreet Singh",
+    "purpose": "press interview",
+    "status": "checked_in",
+    "arrived_at": "2026-10-04T17:59:44.593718+00:00",
+    "checked_out_at": null,
+    "warnings": [
+     "Outside visiting hours (08:00-18:00): admin approval needed"
+    ],
+    "decided_by": "admin_uiet",
+    "decided_at": "2026-10-04T18:07:45.011794+00:00",
+    "minutes": 8,
+    "overstay": false
+   },
+   {
+    "id": "54402b7c-85f9-4762-9f8b-1d206c4a4cc1",
+    "visitor": "Chetan Das",
+    "phone": "+919800000003",
+    "host": "Dr. Naveen Aggarwal",
+    "purpose": "vendor demo",
+    "status": "pending_approval",
+    "arrived_at": "2026-10-04T17:57:44.593718+00:00",
+    "checked_out_at": null,
+    "warnings": [
+     "Outside visiting hours (08:00-18:00): admin approval needed"
+    ],
+    "decided_by": null,
+    "decided_at": null,
+    "minutes": 10,
+    "overstay": false
+   },
+   {
+    "id": "b9a0317c-d172-410b-bf1c-861321f683a2",
+    "visitor": "Bikram Singh",
+    "phone": "+919800000002",
+    "host": "Prof. Sunita Verma",
+    "purpose": "admission enquiry",
+    "status": "checked_in",
+    "arrived_at": "2026-10-04T17:47:44.593718+00:00",
+    "checked_out_at": null,
+    "warnings": [],
+    "decided_by": null,
+    "decided_at": null,
+    "minutes": 20,
+    "overstay": false
+   },
+   {
+    "id": "c6348137-73d9-4438-b610-bb521f9f96fb",
+    "visitor": "Esha Jain",
+    "phone": "+919800000005",
+    "host": "Dr. Naveen Aggarwal",
+    "purpose": "project discussion",
+    "status": "checked_out",
+    "arrived_at": "2026-10-04T16:37:44.593718+00:00",
+    "checked_out_at": "2026-10-04T17:37:44.593718+00:00",
+    "warnings": [],
+    "decided_by": null,
+    "decided_at": null,
+    "minutes": 60,
+    "overstay": false
+   },
+   {
+    "id": "58c3bbce-e7c5-470d-833d-aa3624b69e5e",
+    "visitor": "Divya Roy",
+    "phone": "+919800000004",
+    "host": "Prof. Sunita Verma",
+    "purpose": "fee payment",
+    "status": "checked_out",
+    "arrived_at": "2026-10-04T16:27:44.593718+00:00",
+    "checked_out_at": "2026-10-04T17:27:44.593718+00:00",
+    "warnings": [],
+    "decided_by": null,
+    "decided_at": null,
+    "minutes": 60,
+    "overstay": false
+   },
+   {
+    "id": "5a1e63ac-57be-4ebd-8584-73e8844de5c0",
+    "visitor": "Asha Rani",
+    "phone": "+919800000001",
+    "host": "Dr. Naveen Aggarwal",
+    "purpose": "project discussion",
+    "status": "checked_in",
+    "arrived_at": "2026-10-04T14:47:44.593718+00:00",
+    "checked_out_at": null,
+    "warnings": [],
+    "decided_by": null,
+    "decided_at": null,
+    "minutes": 200,
+    "overstay": true
+   }
+  ],
+  "decisions": [
+   {
+    "id": "1a72b769-592f-4194-b227-4065ced02b78",
+    "visitor": "Gita Pal",
+    "host": "Mr. Harpreet Singh",
+    "status": "rejected",
+    "decided_by": "admin_uiet",
+    "decided_at": "2026-10-04T18:07:45.015404+00:00"
+   },
+   {
+    "id": "17d92ca9-6dfc-493d-8ea3-101549ac6908",
+    "visitor": "Farid Khan",
+    "host": "Mr. Harpreet Singh",
+    "status": "checked_in",
+    "decided_by": "admin_uiet",
+    "decided_at": "2026-10-04T18:07:45.011794+00:00"
+   }
+  ],
+  "hourly": [
+   {
+    "hour": 0,
+    "count": 0
+   },
+   {
+    "hour": 1,
+    "count": 0
+   },
+   {
+    "hour": 2,
+    "count": 0
+   },
+   {
+    "hour": 3,
+    "count": 0
+   },
+   {
+    "hour": 4,
+    "count": 0
+   },
+   {
+    "hour": 5,
+    "count": 0
+   },
+   {
+    "hour": 6,
+    "count": 0
+   },
+   {
+    "hour": 7,
+    "count": 0
+   },
+   {
+    "hour": 8,
+    "count": 0
+   },
+   {
+    "hour": 9,
+    "count": 0
+   },
+   {
+    "hour": 10,
+    "count": 0
+   },
+   {
+    "hour": 11,
+    "count": 0
+   },
+   {
+    "hour": 12,
+    "count": 0
+   },
+   {
+    "hour": 13,
+    "count": 0
+   },
+   {
+    "hour": 14,
+    "count": 0
+   },
+   {
+    "hour": 15,
+    "count": 0
+   },
+   {
+    "hour": 16,
+    "count": 0
+   },
+   {
+    "hour": 17,
+    "count": 0
+   },
+   {
+    "hour": 18,
+    "count": 0
+   },
+   {
+    "hour": 19,
+    "count": 0
+   },
+   {
+    "hour": 20,
+    "count": 1
+   },
+   {
+    "hour": 21,
+    "count": 1
+   },
+   {
+    "hour": 22,
+    "count": 1
+   },
+   {
+    "hour": 23,
+    "count": 4
+   }
+  ],
+  "top_hosts": [
+   {
+    "name": "Dr. Naveen Aggarwal",
+    "n": 3
+   },
+   {
+    "name": "Mr. Harpreet Singh",
+    "n": 2
+   },
+   {
+    "name": "Prof. Sunita Verma",
+    "n": 2
+   }
+  ],
+  "host_requests": [
+   {
+    "id": "340a3f65-c090-4134-859e-5b29c0f8e075",
+    "name": "Dr. Anil Mehra",
+    "department": "Physics",
+    "note": "visitor waiting at the gate",
+    "requested_by": "guard_uiet",
+    "created_at": "2026-10-04T18:07:45.017549+00:00"
+   }
+  ],
+  "blocked_recent": [
+   {
+    "ts": "2026-10-04T18:07:45.017880+00:00",
+    "name": "Vikram",
+    "reasons": [
+     "Visitor is on the blacklist (Banned: repeated trespassing)"
+    ]
+   }
+  ]
+ },
+ "dashboard_guard": {
+  "generated_at": "2026-10-04T18:07:45.931563+00:00",
+  "timezone": "Asia/Kolkata",
+  "overstay_minutes": 180,
+  "today": {
+   "registered": 7,
+   "inside": 3,
+   "pending": 1,
+   "left": 2,
+   "rejected": 1,
+   "returning": 0,
+   "blocked_attempts": 1,
+   "avg_minutes": 60
+  },
+  "inside": [
+   {
+    "id": "5a1e63ac-57be-4ebd-8584-73e8844de5c0",
+    "visitor": "Asha Rani",
+    "phone": "+91 ••••• ••001",
+    "host": "Dr. Naveen Aggarwal",
+    "purpose": "project discussion",
+    "status": "checked_in",
+    "arrived_at": "2026-10-04T14:47:44.593718+00:00",
+    "checked_out_at": null,
+    "warnings": [],
+    "decided_by": null,
+    "decided_at": null,
+    "minutes": 200,
+    "overstay": true
+   },
+   {
+    "id": "b9a0317c-d172-410b-bf1c-861321f683a2",
+    "visitor": "Bikram Singh",
+    "phone": "+91 ••••• ••002",
+    "host": "Prof. Sunita Verma",
+    "purpose": "admission enquiry",
+    "status": "checked_in",
+    "arrived_at": "2026-10-04T17:47:44.593718+00:00",
+    "checked_out_at": null,
+    "warnings": [],
+    "decided_by": null,
+    "decided_at": null,
+    "minutes": 20,
+    "overstay": false
+   },
+   {
+    "id": "17d92ca9-6dfc-493d-8ea3-101549ac6908",
+    "visitor": "Farid Khan",
+    "phone": "+91 ••••• ••006",
+    "host": "Mr. Harpreet Singh",
+    "purpose": "press interview",
+    "status": "checked_in",
+    "arrived_at": "2026-10-04T17:59:44.593718+00:00",
+    "checked_out_at": null,
+    "warnings": [
+     "Outside visiting hours (08:00-18:00): admin approval needed"
+    ],
+    "decided_by": "admin_uiet",
+    "decided_at": "2026-10-04T18:07:45.011794+00:00",
+    "minutes": 8,
+    "overstay": false
+   }
+  ],
+  "pending": [
+   {
+    "id": "54402b7c-85f9-4762-9f8b-1d206c4a4cc1",
+    "visitor": "Chetan Das",
+    "phone": "+91 ••••• ••003",
+    "host": "Dr. Naveen Aggarwal",
+    "purpose": "vendor demo",
+    "status": "pending_approval",
+    "arrived_at": "2026-10-04T17:57:44.593718+00:00",
+    "checked_out_at": null,
+    "warnings": [
+     "Outside visiting hours (08:00-18:00): admin approval needed"
+    ],
+    "decided_by": null,
+    "decided_at": null,
+    "minutes": 10,
+    "overstay": false
+   }
+  ],
+  "overstaying": [
+   {
+    "id": "5a1e63ac-57be-4ebd-8584-73e8844de5c0",
+    "visitor": "Asha Rani",
+    "phone": "+91 ••••• ••001",
+    "host": "Dr. Naveen Aggarwal",
+    "purpose": "project discussion",
+    "status": "checked_in",
+    "arrived_at": "2026-10-04T14:47:44.593718+00:00",
+    "checked_out_at": null,
+    "warnings": [],
+    "decided_by": null,
+    "decided_at": null,
+    "minutes": 200,
+    "overstay": true
+   }
+  ],
+  "recent": [
+   {
+    "id": "1a72b769-592f-4194-b227-4065ced02b78",
+    "visitor": "Gita Pal",
+    "phone": "+91 ••••• ••007",
+    "host": "Mr. Harpreet Singh",
+    "purpose": "sales call",
+    "status": "rejected",
+    "arrived_at": "2026-10-04T18:00:44.593718+00:00",
+    "checked_out_at": null,
+    "warnings": [
+     "Outside visiting hours (08:00-18:00): admin approval needed"
+    ],
+    "decided_by": "admin_uiet",
+    "decided_at": "2026-10-04T18:07:45.015404+00:00",
+    "minutes": 7,
+    "overstay": false
+   },
+   {
+    "id": "17d92ca9-6dfc-493d-8ea3-101549ac6908",
+    "visitor": "Farid Khan",
+    "phone": "+91 ••••• ••006",
+    "host": "Mr. Harpreet Singh",
+    "purpose": "press interview",
+    "status": "checked_in",
+    "arrived_at": "2026-10-04T17:59:44.593718+00:00",
+    "checked_out_at": null,
+    "warnings": [
+     "Outside visiting hours (08:00-18:00): admin approval needed"
+    ],
+    "decided_by": "admin_uiet",
+    "decided_at": "2026-10-04T18:07:45.011794+00:00",
+    "minutes": 8,
+    "overstay": false
+   },
+   {
+    "id": "54402b7c-85f9-4762-9f8b-1d206c4a4cc1",
+    "visitor": "Chetan Das",
+    "phone": "+91 ••••• ••003",
+    "host": "Dr. Naveen Aggarwal",
+    "purpose": "vendor demo",
+    "status": "pending_approval",
+    "arrived_at": "2026-10-04T17:57:44.593718+00:00",
+    "checked_out_at": null,
+    "warnings": [
+     "Outside visiting hours (08:00-18:00): admin approval needed"
+    ],
+    "decided_by": null,
+    "decided_at": null,
+    "minutes": 10,
+    "overstay": false
+   },
+   {
+    "id": "b9a0317c-d172-410b-bf1c-861321f683a2",
+    "visitor": "Bikram Singh",
+    "phone": "+91 ••••• ••002",
+    "host": "Prof. Sunita Verma",
+    "purpose": "admission enquiry",
+    "status": "checked_in",
+    "arrived_at": "2026-10-04T17:47:44.593718+00:00",
+    "checked_out_at": null,
+    "warnings": [],
+    "decided_by": null,
+    "decided_at": null,
+    "minutes": 20,
+    "overstay": false
+   },
+   {
+    "id": "c6348137-73d9-4438-b610-bb521f9f96fb",
+    "visitor": "Esha Jain",
+    "phone": "+91 ••••• ••005",
+    "host": "Dr. Naveen Aggarwal",
+    "purpose": "project discussion",
+    "status": "checked_out",
+    "arrived_at": "2026-10-04T16:37:44.593718+00:00",
+    "checked_out_at": "2026-10-04T17:37:44.593718+00:00",
+    "warnings": [],
+    "decided_by": null,
+    "decided_at": null,
+    "minutes": 60,
+    "overstay": false
+   },
+   {
+    "id": "58c3bbce-e7c5-470d-833d-aa3624b69e5e",
+    "visitor": "Divya Roy",
+    "phone": "+91 ••••• ••004",
+    "host": "Prof. Sunita Verma",
+    "purpose": "fee payment",
+    "status": "checked_out",
+    "arrived_at": "2026-10-04T16:27:44.593718+00:00",
+    "checked_out_at": "2026-10-04T17:27:44.593718+00:00",
+    "warnings": [],
+    "decided_by": null,
+    "decided_at": null,
+    "minutes": 60,
+    "overstay": false
+   },
+   {
+    "id": "5a1e63ac-57be-4ebd-8584-73e8844de5c0",
+    "visitor": "Asha Rani",
+    "phone": "+91 ••••• ••001",
+    "host": "Dr. Naveen Aggarwal",
+    "purpose": "project discussion",
+    "status": "checked_in",
+    "arrived_at": "2026-10-04T14:47:44.593718+00:00",
+    "checked_out_at": null,
+    "warnings": [],
+    "decided_by": null,
+    "decided_at": null,
+    "minutes": 200,
+    "overstay": true
+   }
+  ],
+  "decisions": [
+   {
+    "id": "1a72b769-592f-4194-b227-4065ced02b78",
+    "visitor": "Gita Pal",
+    "host": "Mr. Harpreet Singh",
+    "status": "rejected",
+    "decided_by": "admin_uiet",
+    "decided_at": "2026-10-04T18:07:45.015404+00:00"
+   },
+   {
+    "id": "17d92ca9-6dfc-493d-8ea3-101549ac6908",
+    "visitor": "Farid Khan",
+    "host": "Mr. Harpreet Singh",
+    "status": "checked_in",
+    "decided_by": "admin_uiet",
+    "decided_at": "2026-10-04T18:07:45.011794+00:00"
+   }
+  ],
+  "hourly": [
+   {
+    "hour": 0,
+    "count": 0
+   },
+   {
+    "hour": 1,
+    "count": 0
+   },
+   {
+    "hour": 2,
+    "count": 0
+   },
+   {
+    "hour": 3,
+    "count": 0
+   },
+   {
+    "hour": 4,
+    "count": 0
+   },
+   {
+    "hour": 5,
+    "count": 0
+   },
+   {
+    "hour": 6,
+    "count": 0
+   },
+   {
+    "hour": 7,
+    "count": 0
+   },
+   {
+    "hour": 8,
+    "count": 0
+   },
+   {
+    "hour": 9,
+    "count": 0
+   },
+   {
+    "hour": 10,
+    "count": 0
+   },
+   {
+    "hour": 11,
+    "count": 0
+   },
+   {
+    "hour": 12,
+    "count": 0
+   },
+   {
+    "hour": 13,
+    "count": 0
+   },
+   {
+    "hour": 14,
+    "count": 0
+   },
+   {
+    "hour": 15,
+    "count": 0
+   },
+   {
+    "hour": 16,
+    "count": 0
+   },
+   {
+    "hour": 17,
+    "count": 0
+   },
+   {
+    "hour": 18,
+    "count": 0
+   },
+   {
+    "hour": 19,
+    "count": 0
+   },
+   {
+    "hour": 20,
+    "count": 1
+   },
+   {
+    "hour": 21,
+    "count": 1
+   },
+   {
+    "hour": 22,
+    "count": 1
+   },
+   {
+    "hour": 23,
+    "count": 4
+   }
+  ],
+  "top_hosts": [
+   {
+    "name": "Dr. Naveen Aggarwal",
+    "n": 3
+   },
+   {
+    "name": "Mr. Harpreet Singh",
+    "n": 2
+   },
+   {
+    "name": "Prof. Sunita Verma",
+    "n": 2
+   }
+  ]
+ },
+ "visits": [
+  {
+   "id": "1a72b769-592f-4194-b227-4065ced02b78",
+   "visitor": "Gita Pal",
+   "phone": "+919800000007",
+   "host": "Mr. Harpreet Singh",
+   "purpose": "sales call",
+   "status": "rejected",
+   "arrived_at": "2026-10-04T18:00:44.593718+00:00",
+   "checked_out_at": null,
+   "warnings": [
+    "Outside visiting hours (08:00-18:00): admin approval needed"
+   ],
+   "decided_by": "admin_uiet",
+   "decided_at": "2026-10-04T18:07:45.015404+00:00",
+   "minutes": 7,
+   "overstay": false
+  },
+  {
+   "id": "17d92ca9-6dfc-493d-8ea3-101549ac6908",
+   "visitor": "Farid Khan",
+   "phone": "+919800000006",
+   "host": "Mr. Harpreet Singh",
+   "purpose": "press interview",
+   "status": "checked_in",
+   "arrived_at": "2026-10-04T17:59:44.593718+00:00",
+   "checked_out_at": null,
+   "warnings": [
+    "Outside visiting hours (08:00-18:00): admin approval needed"
+   ],
+   "decided_by": "admin_uiet",
+   "decided_at": "2026-10-04T18:07:45.011794+00:00",
+   "minutes": 8,
+   "overstay": false
+  },
+  {
+   "id": "54402b7c-85f9-4762-9f8b-1d206c4a4cc1",
+   "visitor": "Chetan Das",
+   "phone": "+919800000003",
+   "host": "Dr. Naveen Aggarwal",
+   "purpose": "vendor demo",
+   "status": "pending_approval",
+   "arrived_at": "2026-10-04T17:57:44.593718+00:00",
+   "checked_out_at": null,
+   "warnings": [
+    "Outside visiting hours (08:00-18:00): admin approval needed"
+   ],
+   "decided_by": null,
+   "decided_at": null,
+   "minutes": 10,
+   "overstay": false
+  },
+  {
+   "id": "b9a0317c-d172-410b-bf1c-861321f683a2",
+   "visitor": "Bikram Singh",
+   "phone": "+919800000002",
+   "host": "Prof. Sunita Verma",
+   "purpose": "admission enquiry",
+   "status": "checked_in",
+   "arrived_at": "2026-10-04T17:47:44.593718+00:00",
+   "checked_out_at": null,
+   "warnings": [],
+   "decided_by": null,
+   "decided_at": null,
+   "minutes": 20,
+   "overstay": false
+  },
+  {
+   "id": "c6348137-73d9-4438-b610-bb521f9f96fb",
+   "visitor": "Esha Jain",
+   "phone": "+919800000005",
+   "host": "Dr. Naveen Aggarwal",
+   "purpose": "project discussion",
+   "status": "checked_out",
+   "arrived_at": "2026-10-04T16:37:44.593718+00:00",
+   "checked_out_at": "2026-10-04T17:37:44.593718+00:00",
+   "warnings": [],
+   "decided_by": null,
+   "decided_at": null,
+   "minutes": 60,
+   "overstay": false
+  },
+  {
+   "id": "58c3bbce-e7c5-470d-833d-aa3624b69e5e",
+   "visitor": "Divya Roy",
+   "phone": "+919800000004",
+   "host": "Prof. Sunita Verma",
+   "purpose": "fee payment",
+   "status": "checked_out",
+   "arrived_at": "2026-10-04T16:27:44.593718+00:00",
+   "checked_out_at": "2026-10-04T17:27:44.593718+00:00",
+   "warnings": [],
+   "decided_by": null,
+   "decided_at": null,
+   "minutes": 60,
+   "overstay": false
+  },
+  {
+   "id": "5a1e63ac-57be-4ebd-8584-73e8844de5c0",
+   "visitor": "Asha Rani",
+   "phone": "+919800000001",
+   "host": "Dr. Naveen Aggarwal",
+   "purpose": "project discussion",
+   "status": "checked_in",
+   "arrived_at": "2026-10-04T14:47:44.593718+00:00",
+   "checked_out_at": null,
+   "warnings": [],
+   "decided_by": null,
+   "decided_at": null,
+   "minutes": 200,
+   "overstay": true
+  }
+ ],
+ "activity": [
+  {
+   "seq": 5,
+   "ts": "2026-10-04T18:07:45.022308+00:00",
+   "actor": "guard_uiet",
+   "event_type": "host_request.created",
+   "level": "warn",
+   "text": "guard_uiet asked for Dr. Anil Mehra to be added to the directory"
+  },
+  {
+   "seq": 4,
+   "ts": "2026-10-04T18:07:45.018572+00:00",
+   "actor": "guard_uiet",
+   "event_type": "run.cancelled",
+   "level": "muted",
+   "text": "guard_uiet cancelled a registration for Zed"
+  },
+  {
+   "seq": 3,
+   "ts": "2026-10-04T18:07:45.017880+00:00",
+   "actor": "guard_uiet",
+   "event_type": "proposal.blocked",
+   "level": "alert",
+   "text": "Blocked: Vikram - Visitor is on the blacklist (Banned: repeated trespassing)"
+  },
+  {
+   "seq": 2,
+   "ts": "2026-10-04T18:07:45.016391+00:00",
+   "actor": "admin_uiet",
+   "event_type": "visit.rejected",
+   "level": "warn",
+   "text": "admin_uiet rejected Gita Pal's visit"
+  },
+  {
+   "seq": 1,
+   "ts": "2026-10-04T18:07:45.013956+00:00",
+   "actor": "admin_uiet",
+   "event_type": "visit.approved",
+   "level": "info",
+   "text": "admin_uiet approved Farid Khan's visit"
+  }
+ ],
+ "config": {
+  "display_name": "UIET, Panjab University",
+  "timezone": "Asia/Kolkata",
+  "host_label": "Person to meet",
+  "admin_notification_email": null,
+  "email_delivery_configured": false,
+  "required_fields": [
+   "name",
+   "phone",
+   "host",
+   "purpose"
+  ],
+  "autoclose_time": "18:30",
+  "overstay_minutes": 180,
+  "rules": [
+   {
+    "id": "phone_format",
+    "type": "regex",
+    "field": "phone",
+    "pattern": "\\+91[6-9]\\d{9}",
+    "severity": "block",
+    "message": "Phone number is not a valid Indian mobile number",
+    "plain": "A phone that does not look valid (\\+91[6-9]\\d{9}) are refused."
+   },
+   {
+    "id": "host_exists",
+    "type": "host_must_exist",
+    "severity": "block",
+    "message": "Person to meet was not found, or several people match - pick one from the list",
+    "plain": "If the person to meet cannot be identified clearly, registrations are refused."
+   },
+   {
+    "id": "blacklist",
+    "type": "blacklist",
+    "severity": "block",
+    "message": "Visitor is on the blacklist",
+    "plain": "Visitors whose phone is on the blacklist are refused."
+   },
+   {
+    "id": "office_hours",
+    "type": "time_window",
+    "start": "08:00",
+    "end": "18:00",
+    "severity": "needs_approval",
+    "message": "Outside visiting hours (08:00-18:00): admin approval needed",
+    "plain": "Arrivals outside 08:00-18:00 need admin approval."
+   },
+   {
+    "id": "press_vendor",
+    "type": "purpose_triggers",
+    "keywords": [
+     "press",
+     "media",
+     "vendor",
+     "sales"
+    ],
+    "severity": "needs_approval",
+    "message": "Press / vendor / sales visits need admin approval",
+    "plain": "Visits whose purpose mentions press, media, vendor, sales need admin approval."
+   },
+   {
+    "id": "name_has_digits",
+    "type": "regex",
+    "field": "name",
+    "pattern": "\\D{2,}",
+    "severity": "warn",
+    "message": "Name contains digits - please check",
+    "plain": "A name that does not look valid (\\D{2,}) show a warning."
+   }
+  ]
+ },
+ "audit": [
+  {
+   "seq": 5,
+   "ts": "2026-10-04T18:07:45.022308+00:00",
+   "actor": "guard_uiet",
+   "event_type": "host_request.created",
+   "payload": {
+    "name": "Dr. Anil Mehra",
+    "request_id": "340a3f65-c090-4134-859e-5b29c0f8e075"
+   },
+   "hash": "3e92b9d7d755578aecf61c405e95cc72cbec642eb94beee1d7532f29e34eceb1"
+  },
+  {
+   "seq": 4,
+   "ts": "2026-10-04T18:07:45.018572+00:00",
+   "actor": "guard_uiet",
+   "event_type": "run.cancelled",
+   "payload": {
+    "fields": {
+     "name": "Zed"
+    },
+    "run_id": "r2"
+   },
+   "hash": "0538959ac94d2d1b99af3b881c85becf3386728da7e8c954756a2624dc46f4c0"
+  },
+  {
+   "seq": 3,
+   "ts": "2026-10-04T18:07:45.017880+00:00",
+   "actor": "guard_uiet",
+   "event_type": "proposal.blocked",
+   "payload": {
+    "fields": {
+     "name": "Vikram"
+    },
+    "run_id": "r1",
+    "reasons": [
+     "Visitor is on the blacklist (Banned: repeated trespassing)"
+    ]
+   },
+   "hash": "7fdf978c72d8dc2a8390fc91480b8577b5d392feffd7f31e65cfe513bb56fabc"
+  },
+  {
+   "seq": 2,
+   "ts": "2026-10-04T18:07:45.016391+00:00",
+   "actor": "admin_uiet",
+   "event_type": "visit.rejected",
+   "payload": {
+    "status": "rejected",
+    "visit_id": "1a72b769-592f-4194-b227-4065ced02b78"
+   },
+   "hash": "784a81698409c45e504e2a80b03693fa9750b40b2d8f74b3965db5f1709455d0"
+  },
+  {
+   "seq": 1,
+   "ts": "2026-10-04T18:07:45.013956+00:00",
+   "actor": "admin_uiet",
+   "event_type": "visit.approved",
+   "payload": {
+    "status": "checked_in",
+    "visit_id": "17d92ca9-6dfc-493d-8ea3-101549ac6908"
+   },
+   "hash": "7e182f42e03112946efe78c3b9174fb24d0a09b1e9e9a4e83a152a0f810d5819"
+  }
+ ],
+ "verify": {
+  "ok": true,
+  "checked": 5,
+  "broken_at": null,
+  "reason": null
+ },
+ "notifications": [
+  {
+   "recipient": "harpreet@example.edu",
+   "subject": "Visitor arrived: Farid Khan",
+   "body": "Farid Khan has arrived to meet you (press interview).",
+   "channel": "log",
+   "status": "logged",
+   "created_at": "2026-10-04T18:07:45.011794+00:00",
+   "sent_at": null,
+   "attempts": 0,
+   "last_error": null
+  }
+ ],
+ "hosts": [
+  {
+   "id": "8c0bd6bb-10b3-4753-ae5c-681c60a6b99a",
+   "name": "Dr. Naveen Aggarwal",
+   "department": "CSE"
+  },
+  {
+   "id": "6e6cae9b-6077-4c51-80bc-95061d63c973",
+   "name": "Dr. Rajesh Aggarwal",
+   "department": "ECE"
+  },
+  {
+   "id": "4e789da3-351d-4670-b642-84c6ed0951d0",
+   "name": "Mr. Harpreet Singh",
+   "department": "Accounts"
+  },
+  {
+   "id": "dfe30e6e-619e-41f9-ad8e-79ae0a0c72f0",
+   "name": "Prof. Sunita Verma",
+   "department": "Admissions"
+  }
+ ],
+ "directory": [
+  {
+   "id": "8c0bd6bb-10b3-4753-ae5c-681c60a6b99a",
+   "name": "Dr. Naveen Aggarwal",
+   "department": "CSE",
+   "email": "naveen@example.edu",
+   "aliases": [
+    "aggarwal sir",
+    "naveen sir"
+   ],
+   "active": true,
+   "visit_count": 3
+  },
+  {
+   "id": "6e6cae9b-6077-4c51-80bc-95061d63c973",
+   "name": "Dr. Rajesh Aggarwal",
+   "department": "ECE",
+   "email": "rajesh@example.edu",
+   "aliases": [
+    "rajesh sir"
+   ],
+   "active": true,
+   "visit_count": 0
+  },
+  {
+   "id": "4e789da3-351d-4670-b642-84c6ed0951d0",
+   "name": "Mr. Harpreet Singh",
+   "department": "Accounts",
+   "email": "harpreet@example.edu",
+   "aliases": [
+    "harpreet"
+   ],
+   "active": true,
+   "visit_count": 2
+  },
+  {
+   "id": "dfe30e6e-619e-41f9-ad8e-79ae0a0c72f0",
+   "name": "Prof. Sunita Verma",
+   "department": "Admissions",
+   "email": "sunita@example.edu",
+   "aliases": [
+    "verma madam"
+   ],
+   "active": true,
+   "visit_count": 2
+  }
+ ],
+ "host_requests": [
+  {
+   "id": "340a3f65-c090-4134-859e-5b29c0f8e075",
+   "name": "Dr. Anil Mehra",
+   "department": "Physics",
+   "note": "visitor waiting at the gate",
+   "requested_by": "guard_uiet",
+   "status": "open",
+   "created_at": "2026-10-04T18:07:45.017549+00:00"
+  }
+ ],
+ "card_not_found": {
+  "kind": "register",
+  "summary": "Register Rahul Sharma to meet Dr Anil Mehra?",
+  "text": "Rahul Sharma, 98765 43210, here to meet Dr Anil Mehra for a project discussion",
+  "fields": {
+   "name": "Rahul Sharma",
+   "phone": "+919876543210",
+   "host": "Dr Anil Mehra",
+   "purpose": "project discussion"
+  },
+  "checks": {
+   "name": {
+    "status": "ok",
+    "note": "",
+    "evidence": "Rahul Sharma"
+   },
+   "phone": {
+    "status": "ok",
+    "note": "",
+    "evidence": "98765 43210"
+   },
+   "host": {
+    "status": "ok",
+    "note": "",
+    "evidence": "Dr Anil Mehra"
+   },
+   "purpose": {
+    "status": "ok",
+    "note": "",
+    "evidence": "a project discussion"
+   }
+  },
+  "outcome": "block",
+  "can_confirm": false,
+  "missing": [],
+  "messages": [
+   {
+    "rule_id": "host_exists",
+    "severity": "block",
+    "message": "Person to meet was not found, or several people match - pick one from the list"
+   },
+   {
+    "rule_id": "office_hours",
+    "severity": "needs_approval",
+    "message": "Outside visiting hours (08:00-18:00): admin approval needed"
+   }
+  ],
+  "host": null,
+  "host_status": "not_found",
+  "host_candidates": [],
+  "host_label": "Person to meet",
+  "returning_visitor": null,
+  "similar_visitors": [],
+  "link_visitor_id": null,
+  "rounds": 0
+ }
+}

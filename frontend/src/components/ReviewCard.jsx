@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react'
+import { api } from '../lib/api.js'
 import { segments } from '../lib/highlight.js'
 import { Badge, Button, Field, inputCls } from '../lib/ui.jsx'
 
@@ -24,6 +25,7 @@ export default function ReviewCard({ card, busy, onAnswer }) {
   const changed = FIELD_ORDER.filter((f) => (vals[f] || '') !== (card.fields[f] || '')) // fields the guard edited
   const hostChanged = hostId !== (card.host?.id ?? null)
   const dirty = changed.length > 0 || hostChanged
+  const identityConflict = card.identity_conflict
   const [tone, label] = OUTCOME[card.outcome] || OUTCOME.block
   const parts = card.text ? segments(card.text, card.checks) : []
 
@@ -56,7 +58,12 @@ export default function ReviewCard({ card, busy, onAnswer }) {
         </ul>
       )}
       {card.missing.length > 0 && <p className="mt-2 text-sm font-bold text-warn">Missing: {card.missing.join(', ')}</p>}
-      {card.returning_visitor && <p className="mt-2 text-sm text-go">Returning visitor ({card.returning_visitor.visit_count} earlier visit{card.returning_visitor.visit_count == 1 ? '' : 's'}) - will be linked to the existing record.</p>}
+      {card.returning_visitor && <p className="mt-2 text-sm text-go">Phone number linked to visitor profile: <strong>{card.returning_visitor.name}</strong> ({card.returning_visitor.visit_count} earlier visit{card.returning_visitor.visit_count == 1 ? '' : 's'}).</p>}
+      {identityConflict && (
+        <p role="alert" className="mt-3 rounded-md border border-stop bg-stop-soft p-3 text-sm font-bold text-stop">
+          This phone number is linked to another visitor profile: {card.returning_visitor.name}. Check the phone number or correct the visitor name above, then select “Check my changes” before saving.
+        </p>
+      )}
       {card.similar_visitors.length > 0 && (
         <p className="mt-2 text-sm text-warn">Similar name already on record: {card.similar_visitors.map((s) => `${s.name} ${s.phone || ''}`).join('; ')}. Saved as a NEW person unless you change that.</p>
       )}
@@ -76,6 +83,8 @@ export default function ReviewCard({ card, busy, onAnswer }) {
         </Field>
       </div>
 
+      {card.host_status === 'not_found' && <MissingPerson card={card} busy={busy} onRecheck={() => onAnswer({ action: 'recheck' })} />}
+
       <div className="mt-4 flex flex-wrap items-end gap-2">
         <div className="min-w-48 flex-1">
           <Field label="Add or correct by words">
@@ -88,7 +97,7 @@ export default function ReviewCard({ card, busy, onAnswer }) {
       <div className="mt-5 flex flex-wrap gap-2">
         {dirty
           ? <Button kind="primary" disabled={busy} onClick={applyEdits}>Check my changes</Button>
-          : <Button kind="go" disabled={busy || !card.can_confirm} onClick={() => onAnswer({ action: 'confirm' })}>Confirm and save</Button>}
+          : <Button kind="go" disabled={busy || !card.can_confirm || identityConflict} onClick={() => onAnswer({ action: 'confirm' })}>Confirm and save</Button>}
         <Button kind="danger" disabled={busy} onClick={() => onAnswer({ action: 'cancel' })}>Cancel</Button>
       </div>
       <p className="mt-2 text-xs text-muted">Nothing is saved until you press Confirm.</p>
@@ -116,5 +125,59 @@ function CheckoutCard({ card, busy, onAnswer }) {
         <Button kind="danger" disabled={busy} onClick={() => onAnswer({ action: 'cancel' })}>Cancel</Button>
       </div>
     </section>
+  )
+}
+
+// The person the visitor wants is not in the directory. Guards cannot add people (an admin must), so the guard
+// sends a request; once the admin has added them, "Re-check" looks again WITHOUT retyping anything.
+function MissingPerson({ card, busy, onRecheck }) {
+  const [open, setOpen] = useState(false)
+  const [form, setForm] = useState({ name: card.fields.host || '', department: '', note: '' })
+  const [result, setResult] = useState(null)
+  const [error, setError] = useState('')
+  const [sending, setSending] = useState(false)
+
+  async function send() {
+    setSending(true); setError('')
+    try {
+      const r = await api.requestHost(form)
+      setResult(r.existing ? 'An admin has already been asked to add this person.' : 'Request sent to the admin.')
+    } catch (e) {
+      setError(e.data?.code === 'already_listed'
+        ? `Already in the directory as: ${e.data.candidates.map((c) => c.name).join(', ')}. Press Re-check.`
+        : e.message)
+    } finally { setSending(false) }
+  }
+
+  return (
+    <div className="mt-4 rounded-md border border-warn bg-warn-soft p-3">
+      <p className="text-sm font-bold text-warn">Nobody in the directory matches "{card.fields.host}".</p>
+      {!open && !result && (
+        <div className="mt-2 flex flex-wrap gap-2">
+          <Button onClick={() => setOpen(true)}>Ask an admin to add this person</Button>
+          <Button disabled={busy} onClick={onRecheck}>Re-check the list</Button>
+        </div>
+      )}
+      {open && !result && (
+        <div className="mt-2 grid gap-2 sm:grid-cols-2">
+          <Field label="Full name"><input className={inputCls} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></Field>
+          <Field label="Department (optional)"><input className={inputCls} value={form.department} onChange={(e) => setForm({ ...form, department: e.target.value })} /></Field>
+          <div className="sm:col-span-2"><Field label="Note for the admin (optional)"><input className={inputCls} value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} placeholder="e.g. visitor is waiting at the gate" /></Field></div>
+          <div className="flex gap-2 sm:col-span-2">
+            <Button kind="primary" disabled={sending || !form.name.trim()} onClick={send}>Send request</Button>
+            <Button onClick={() => setOpen(false)}>Cancel</Button>
+            <Button disabled={busy} onClick={onRecheck}>Re-check the list</Button>
+          </div>
+        </div>
+      )}
+      {result && (
+        <div className="mt-2 flex flex-wrap items-center gap-2">
+          <span role="status" className="text-sm font-bold text-go">{result}</span>
+          <span className="text-sm text-muted">When they have added the person, press</span>
+          <Button disabled={busy} onClick={onRecheck}>Re-check the list</Button>
+        </div>
+      )}
+      {error && <p role="alert" className="mt-2 text-sm font-bold text-stop">{error} <Button disabled={busy} onClick={onRecheck}>Re-check the list</Button></p>}
+    </div>
   )
 }
