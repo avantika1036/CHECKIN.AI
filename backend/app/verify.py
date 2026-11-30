@@ -60,5 +60,6 @@ def authorize(conn, tenant_id: str, fields: dict, host_id: str | None,
         similar = directory.similar_visitors(conn, tenant_id, fields["name"])
     ctx = {"fields": fields, "host": host, "host_status": host_status, "host_candidates": candidates,
            "returning_visitor": returning, "similar_visitors": similar,
-           "config_version": version, "host_label": config.host_label}
+           "config_version": version, "host_label": config.host_label,
+           "admin_notification_email": config.admin_notification_email}
     return report, ctx

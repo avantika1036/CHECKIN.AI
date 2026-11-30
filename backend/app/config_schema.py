@@ -13,6 +13,7 @@ from pydantic import BaseModel, Field, field_validator, model_validator
 Field_ = Literal["name", "phone", "host", "purpose"]
 Severity = Literal["block", "needs_approval", "warn"]   # what happens when a rule FAILS
 _HHMM = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")
+_EMAIL = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 
 
 class _Rule(BaseModel):
@@ -75,12 +76,14 @@ Rule = Annotated[
 
 
 class TenantConfig(BaseModel):
-    display_name: str
+    display_name: str = Field(min_length=2, max_length=120)
     timezone: str = "Asia/Kolkata"
-    host_label: str = "Person to meet"
+    host_label: str = Field(default="Person to meet", min_length=2, max_length=80)
+    admin_notification_email: str | None = None
     required_fields: list[Field_] = ["name", "phone", "host", "purpose"]
     rules: list[Rule] = []
     autoclose_time: str | None = None          # 'HH:MM' local; open visits are closed after this
+    overstay_minutes: int = Field(default=240, gt=0, le=1440)   # inside longer than this is highlighted as "overstaying"
 
     @field_validator("timezone")
     @classmethod
@@ -89,6 +92,30 @@ class TenantConfig(BaseModel):
             ZoneInfo(v)
         except Exception:
             raise ValueError(f"unknown time zone: {v}")
+        return v
+
+    @field_validator("admin_notification_email")
+    @classmethod
+    def _email(cls, v: str | None) -> str | None:
+        v = (v or "").strip() or None
+        if v and (len(v) > 120 or not _EMAIL.fullmatch(v)):
+            raise ValueError("email address does not look valid")
+        return v
+
+    @field_validator("autoclose_time")
+    @classmethod
+    def _autoclose_time(cls, v: str | None) -> str | None:
+        if v is not None and not _HHMM.fullmatch(v):
+            raise ValueError("auto-close time must look like HH:MM")
+        return v
+
+    @field_validator("required_fields")
+    @classmethod
+    def _required_fields(cls, v: list[Field_]) -> list[Field_]:
+        if not v:
+            raise ValueError("at least one required field must be selected")
+        if len(v) != len(set(v)):
+            raise ValueError("required fields must not contain duplicates")
         return v
 
     @model_validator(mode="after")

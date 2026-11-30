@@ -178,7 +178,9 @@ def test_all_hard_errors_raise_a_hard_error():
 
 # ------------------------------------------------------------------ choosing providers from settings
 def settings(**kw):
-    return Settings(_env_file=None, **kw)
+    values = {"groq_api_key": "", "gemini_api_key": ""}
+    values.update(kw)
+    return Settings(_env_file=None, **values)
 
 
 def test_factory_variants():

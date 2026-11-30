@@ -36,6 +36,13 @@ def test_bad_configs_are_rejected(patch):
         TenantConfig.model_validate({**UIET, **patch})
 
 
+def test_admin_notification_email_is_normalized_and_validated():
+    cfg = TenantConfig.model_validate({**UIET, "admin_notification_email": " admin@example.edu "})
+    assert cfg.admin_notification_email == "admin@example.edu"
+    with pytest.raises(ValidationError):
+        TenantConfig.model_validate({**UIET, "admin_notification_email": "not-an-email"})
+
+
 # ---- the rule engine
 def test_clean_proposal_passes():
     assert evaluate(UIET_CFG, facts()).outcome == "pass"

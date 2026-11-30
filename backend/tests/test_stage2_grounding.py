@@ -98,6 +98,12 @@ def test_name_that_contradicts_its_evidence_is_replaced_by_the_evidence():
     assert c.fields["name"] == "Rahul Sharma" and c.checks["name"]["status"] == "unverified"
 
 
+def test_name_absent_from_the_request_is_dropped():
+    text = "Jeevanjot is here to meet Dr Aggarwal for a project discussion"
+    c = check(U(name=("Rahul Sharma", "Rahul Sharma")), text)
+    assert c.fields["name"] is None and c.checks["name"]["status"] == "ungrounded"
+
+
 def test_number_spoken_in_words_is_flagged_not_trusted():
     text = "Rahul here, number nine eight seven six five four three two one zero, to meet Dr Aggarwal"
     c = check(U(phone=("9876543210", "nine eight seven six five four three two one zero")), text)

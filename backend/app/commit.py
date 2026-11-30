@@ -10,7 +10,8 @@ from datetime import datetime, timezone
 
 from psycopg.types.json import Jsonb
 
-from . import audit, directory
+from . import audit, directory, notifications
+from .textnorm import norm_text
 from .verify import authorize
 
 
@@ -33,11 +34,19 @@ def commit_registration(pool, *, tenant_id: str, actor: str, fields: dict, host_
 
         report, ctx = authorize(conn, tenant_id, fields, host_id, now)
         f = ctx["fields"]
-        if not report.can_commit:
-            msgs = [r.message for r in report.failures] + [f"missing: {m}" for m in report.missing_fields]
+        returning = ctx["returning_visitor"]
+        identity_conflict = bool(
+            report.can_commit and returning and norm_text(f["name"]) != norm_text(returning["name"]))
+        if not report.can_commit or identity_conflict:
+            if identity_conflict:
+                outcome = "identity_conflict"
+                msgs = [f"This phone number is linked to another visitor profile: {returning['name']}. Correct the visitor name or phone before saving."]
+            else:
+                outcome = report.outcome
+                msgs = [r.message for r in report.failures] + [f"missing: {m}" for m in report.missing_fields]
             audit.append(conn, tenant_id, actor, "commit.refused",
-                         {"outcome": report.outcome, "messages": msgs, "fields": f})
-            refusal = CommitRefused(report.outcome, msgs)
+                         {"outcome": outcome, "messages": msgs, "fields": f})
+            refusal = CommitRefused(outcome, msgs)
         else:
             visitor_id = _resolve_visitor(conn, tenant_id, f, link_visitor_id)
             status = "pending_approval" if report.outcome == "needs_approval" else "checked_in"
@@ -54,6 +63,14 @@ def commit_registration(pool, *, tenant_id: str, actor: str, fields: dict, host_
                 return {"visit_id": again["id"], "status": again["status"], "already_done": True}
             if status == "checked_in":
                 _queue_host_notice(conn, tenant_id, row["id"], ctx["host"], f)
+            elif ctx["admin_notification_email"]:
+                notifications.queue_message(
+                    conn, tenant_id, row["id"], recipient=ctx["admin_notification_email"],
+                    subject=f"Visit approval needed: {f['name']}",
+                    body=(f"{f['name']} requested a visit with {ctx['host']['name']} "
+                          f"for {f['purpose']}. Review this request in the visit log."),
+                    event_key=f"approval:{row['id']}",
+                )
             audit.append(conn, tenant_id, actor, "visit.registered", {
                 "visit_id": row["id"], "visitor_id": visitor_id, "host_id": ctx["host"]["id"],
                 "status": status, "outcome": report.outcome, "warnings": warnings,
@@ -82,10 +99,13 @@ def _resolve_visitor(conn, tenant_id: str, f: dict, link_visitor_id: str | None)
 
 
 def _queue_host_notice(conn, tenant_id: str, visit_id: str, host: dict, f: dict) -> None:
-    conn.execute(
-        "INSERT INTO notifications (tenant_id, visit_id, channel, recipient, body) VALUES (%s,%s,'log',%s,%s)",
-        (tenant_id, visit_id, host.get("email") or host["name"],
-         f"{f['name']} has arrived to meet you ({f['purpose']})."))
+    has_email = bool(host.get("email"))
+    notifications.queue_message(
+        conn, tenant_id, visit_id, recipient=host.get("email") or host["name"],
+        subject=f"Visitor arrived: {f['name']}",
+        body=f"{f['name']} has arrived to meet you ({f['purpose']}).",
+        event_key=f"host-arrival:{visit_id}", email=has_email,
+    )
 
 
 def decide_visit(pool, *, tenant_id: str, actor: str, visit_id: str, approve: bool) -> dict:

@@ -99,6 +99,30 @@ def test_wrong_phone_from_model_is_replaced_by_the_real_one_in_the_sentence(env)
     assert card["fields"]["phone"] == "+919876543210" and card["outcome"] == "pass"
 
 
+def test_returning_phone_with_a_different_name_requires_correction(env):
+    jeevanjot = U(name=("Jeevanjot", "Jeevanjot"), phone=("9876543210", "98765 43210"),
+                  host=("Naveen Aggarwal", "Naveen Aggarwal"),
+                  purpose=("project discussion", "project discussion"))
+    e = env([GOOD, jeevanjot])
+    e.start("r-name-first")
+    e.answer("r-name-first", action="confirm")
+
+    text = SENT.replace("Rahul Sharma", "Jeevanjot")
+    r = e.start("r-name-mismatch", text=text)
+    assert r["card"]["returning_visitor"]["name"] == "Rahul Sharma"
+    assert r["card"]["identity_conflict"] and not r["card"]["can_confirm"]
+    assert e.answer("r-name-mismatch", action="confirm")["status"] == "awaiting"
+    assert e.count() == 1
+
+    r = e.answer("r-name-mismatch", action="edit", fields={"phone": "91234 56789"})
+    assert not r["card"]["identity_conflict"] and r["card"]["can_confirm"]
+    assert e.answer("r-name-mismatch", action="confirm")["result"]["status"] == "registered"
+    assert e.count() == 2 and e.count("visitors") == 2
+    with e.pool.connection() as c:
+        visitor = c.execute("SELECT name FROM visitors WHERE phone = '+919123456789'").fetchone()
+    assert visitor["name"] == "Jeevanjot"
+
+
 def test_missing_field_then_guard_edits_then_confirms(env):
     e = env([U(name=("Rahul Sharma", "Rahul Sharma"), host=("Naveen Aggarwal", "Naveen Aggarwal"),
                purpose=("meeting", "meeting"))])

@@ -58,6 +58,40 @@ def test_full_register_flow_over_http(client):
     assert len(visits) == 1 and visits[0]["visitor"] == "Rahul Sharma" and visits[0]["host"] == "Dr. Naveen Aggarwal"
 
 
+def test_extractor_selection_keeps_ollama_separate_from_current_ai(seeded):
+    current_ai = FakeProvider(lambda user: GOOD)
+    current_ai.name = "current-ai"
+    ollama = FakeProvider(lambda user: GOOD)
+    ollama.name = "ollama:qwen2.5:3b"
+    app = create_app(provider=current_ai, ollama_provider=ollama,
+                     clock=lambda: datetime(2026, 10, 5, 11, 0, tzinfo=IST))
+    with TestClient(app) as c:
+        h = login(c, "guard_uiet")
+        current = c.post("/api/runs", json={"text": SENT}, headers=h).json()
+        local = c.post("/api/runs", json={"text": SENT, "extractor": "ollama"}, headers=h).json()
+
+    current_model = next(step["model"] for step in current["trace"] if step["step"] == "understand")
+    local_model = next(step["model"] for step in local["trace"] if step["step"] == "understand")
+    assert current_model == "current-ai" and local_model == "ollama:qwen2.5:3b"
+    assert len(current_ai.calls) == 1 and len(ollama.calls) == 1
+
+
+def test_selected_ollama_failure_does_not_call_current_ai(seeded):
+    from app.llm.base import LLMError
+
+    current_ai = FakeProvider(lambda user: GOOD)
+    local_ai = FakeProvider([LLMError("Ollama is unavailable")])
+    app = create_app(provider=current_ai, ollama_provider=local_ai,
+                     clock=lambda: datetime(2026, 10, 5, 11, 0, tzinfo=IST))
+    with TestClient(app) as c:
+        h = login(c, "guard_uiet")
+        result = c.post("/api/runs", json={"text": SENT, "extractor": "ollama"}, headers=h).json()
+
+    assert result["result"]["status"] == "manual_needed"
+    assert "no cloud model was tried" in result["result"]["message"]
+    assert len(local_ai.calls) == 1 and current_ai.calls == []
+
+
 def test_plain_form_over_http(client):
     h = login(client, "guard_uiet")
     f = {"name": "Asha", "phone": "9123456789", "host": "Sunita Verma", "purpose": "admission query"}
@@ -72,6 +106,31 @@ def test_guards_cannot_use_admin_endpoints(client):
     for method, url in (("get", "/api/audit"), ("get", "/api/audit/verify"), ("post", "/api/visits/autoclose"),
                         ("get", "/api/notifications")):
         assert getattr(client, method)(url, headers=h).status_code == 403
+
+
+def test_admin_can_edit_profile_and_validation_rules_and_seed_preserves_changes(client):
+    guard, admin = login(client, "guard_uiet"), login(client, "admin_uiet")
+    config = client.get("/api/config", headers=admin).json()
+    config["display_name"] = "UIET Visitor Center"
+    config["admin_notification_email"] = "admin@example.edu"
+    config["overstay_minutes"] = 45
+    config["rules"][0]["message"] = "Check the visitor phone number"
+
+    assert client.put("/api/config", headers=guard, json=config).status_code == 403
+    saved = client.put("/api/config", headers=admin, json=config)
+    assert saved.status_code == 200, saved.text
+    assert saved.json()["display_name"] == "UIET Visitor Center"
+    assert saved.json()["admin_notification_email"] == "admin@example.edu"
+    assert saved.json()["overstay_minutes"] == 45
+    assert saved.json()["rules"][0]["message"] == "Check the visitor phone number"
+    assert client.get("/api/audit/verify", headers=admin).json()["ok"] is True
+
+    from app.seed import seed
+    seed(client.app.state.pool)
+    persisted = client.get("/api/config", headers=admin).json()
+    assert persisted["display_name"] == "UIET Visitor Center"
+    assert persisted["admin_notification_email"] == "admin@example.edu"
+    assert "organization.profile_updated" in [event["event_type"] for event in client.get("/api/audit", headers=admin).json()]
 
 
 def test_other_organisation_cannot_see_or_answer_my_run(client):

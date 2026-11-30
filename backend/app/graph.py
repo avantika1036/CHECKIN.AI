@@ -23,7 +23,7 @@ from . import audit, commit, directory
 from .grounding import check
 from .llm.base import LLMError
 from .settings import Settings
-from .textnorm import find_phones, normalize_phone
+from .textnorm import find_phones, norm_text, normalize_phone
 from .understanding import Intent, understand
 from .verify import authorize, clean_fields
 
@@ -36,6 +36,7 @@ class State(TypedDict, total=False):
     actor: str
     run_id: str
     mode: str                       # "text" | "form"
+    extractor: str                  # "default" | "ollama"; selection persists for follow-up edits
     text: str | None                # the guard's sentence (all rounds joined, for the audit)
     followup_text: str | None       # extra sentence added while the card is open
     intent: str
@@ -52,7 +53,7 @@ class State(TypedDict, total=False):
 
 
 def build_graph(pool, checkpointer, provider, settings: Settings,
-                clock: Callable[[], datetime] = lambda: datetime.now(timezone.utc)):
+                clock: Callable[[], datetime] = lambda: datetime.now(timezone.utc), ollama_provider=None):
 
     def ev(step: str, t0: float, **summary) -> dict:
         return {"step": step, "ms": round((time.perf_counter() - t0) * 1000), **summary}
@@ -69,16 +70,21 @@ def build_graph(pool, checkpointer, provider, settings: Settings,
 
         text = followup or state["text"]
         previous = state.get("fields") if followup else None
+        use_ollama = state.get("extractor") == "ollama"
+        selected_provider = ollama_provider if use_ollama else provider
         try:
-            if provider is None:
-                raise LLMError("no language model configured")
-            u = understand(provider, text, now=clock(), previous=previous,
+            if selected_provider is None:
+                raise LLMError("Ollama provider is not configured" if use_ollama else "no language model configured")
+            u = understand(selected_provider, text, now=clock(), previous=previous,
                            max_attempts=settings.llm_max_attempts)
         except LLMError as e:
             prefill = {"phone": (find_phones(text) or [None])[0]}
             return Command(goto=END, update={
                 "result": {"status": "manual_needed", "prefill": prefill,
-                           "message": "The AI is unavailable - please use the form."},
+                           "message": ("Local Ollama extraction failed; no cloud model was tried. "
+                                       "Check that Ollama is running and the selected model is installed, "
+                                       "or use the plain form.") if use_ollama
+                           else "The AI is unavailable - please use the form."},
                 "trace": [ev("understand", t0, ok=False, error=str(e)[:160])]})
 
         checked = check(u, text)
@@ -95,7 +101,7 @@ def build_graph(pool, checkpointer, provider, settings: Settings,
         joined = f"{state.get('text') or ''} | {followup}" if followup else text
         return Command(goto="verify", update={
             "intent": intent, "fields": fields, "checks": checks, "text": joined, "followup_text": None,
-            "trace": [ev("understand", t0, ok=True, intent=intent, model=provider.name,
+            "trace": [ev("understand", t0, ok=True, intent=intent, model=selected_provider.name,
                          flagged=checked.flagged)]})
 
     # ---------------------------------------------------------------- verify
@@ -112,14 +118,19 @@ def build_graph(pool, checkpointer, provider, settings: Settings,
                     "fields": ctx["fields"], "reasons": [r.message for r in report.failures],
                     "run_id": state["run_id"]})
         host_id = state.get("host_id") or (ctx["host"]["id"] if ctx["host_status"] == "resolved" else None)
-        link = state.get("link_visitor_id") or (ctx["returning_visitor"]["id"] if ctx["returning_visitor"] else None)
+        returning = ctx["returning_visitor"]
+        identity_conflict = bool(
+            returning and ctx["fields"]["name"]
+            and norm_text(ctx["fields"]["name"]) != norm_text(returning["name"]))
+        link = state.get("link_visitor_id") or (returning["id"] if returning else None)
         host = ctx["host"]
         summary = (f"Register {ctx['fields']['name'] or '(no name)'} to meet "
                    f"{host['name'] if host else (ctx['fields']['host'] or '(nobody yet)')}?")
         card = {
             "kind": "register", "summary": summary, "text": state.get("text"),
             "fields": ctx["fields"], "checks": state.get("checks") or {},
-            "outcome": report.outcome, "can_confirm": report.can_commit,
+            "outcome": report.outcome, "can_confirm": report.can_commit and not identity_conflict,
+            "identity_conflict": identity_conflict,
             "missing": report.missing_fields,
             "messages": [{"rule_id": r.rule_id, "severity": r.severity, "message": r.message}
                          for r in report.failures],
@@ -131,6 +142,7 @@ def build_graph(pool, checkpointer, provider, settings: Settings,
             "report": report.model_dump(), "host_id": host_id, "link_visitor_id": link, "card": card,
             "card_at": clock().isoformat(),
             "trace": [ev("verify", t0, outcome=report.outcome, host_status=ctx["host_status"],
+                         identity_conflict=identity_conflict,
                          failed=[r.rule_id for r in report.failures], missing=report.missing_fields)]})
 
     # ---------------------------------------------------------------- confirm (pauses here)
@@ -153,9 +165,12 @@ def build_graph(pool, checkpointer, provider, settings: Settings,
         if action == "cancel":
             return _end(state, "run.cancelled", "cancelled", "Cancelled. Nothing was saved.", t0)
         if action == "confirm":
-            if state["report"]["outcome"] in ("pass", "warn", "needs_approval") and state.get("host_id"):
+            if (state["report"]["outcome"] in ("pass", "warn", "needs_approval")
+                    and state.get("host_id") and not state["card"].get("identity_conflict")):
                 return Command(goto="commit")
             return Command(goto="confirm", update={"trace": [ev("confirm", t0, note="cannot confirm yet")]})
+        if action == "recheck":                                # e.g. an admin just added the person: look again
+            return Command(goto="verify", update={"trace": [ev("recheck", t0)]})
         rounds = state.get("rounds", 0) + 1
         if rounds > settings.max_edit_rounds:
             return Command(goto=END, update={
@@ -168,9 +183,12 @@ def build_graph(pool, checkpointer, provider, settings: Settings,
             edits = answer.get("fields") or {}
             fields.update({k: v for k, v in edits.items() if k in ("name", "phone", "host", "purpose")})
             host_id = answer.get("host_id") or (None if "host" in edits else state.get("host_id"))
+            link_visitor_id = answer.get("link_visitor_id", state.get("link_visitor_id"))
+            if "phone" in edits and "link_visitor_id" not in answer:
+                link_visitor_id = None
             return Command(goto="verify", update={
                 "fields": fields, "host_id": host_id, "rounds": rounds,
-                "link_visitor_id": answer.get("link_visitor_id", state.get("link_visitor_id")),
+                "link_visitor_id": link_visitor_id,
                 "checks": {k: v for k, v in (state.get("checks") or {}).items() if k not in edits}})
         return Command(goto="confirm", update={"trace": [ev("confirm", t0, note="unrecognised answer")]})
 

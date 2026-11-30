@@ -2,6 +2,7 @@
 from ..settings import Settings
 from .chain import ChainProvider
 from .gemini import GeminiProvider
+from .ollama import OllamaProvider
 from .openai_compat import groq_provider
 
 
@@ -24,3 +25,9 @@ def build_provider(s: Settings):
     if not built:
         return None                                  # no key for any listed provider
     return built[0] if len(built) == 1 else ChainProvider(built, s.llm_cooldown_seconds)
+
+
+def build_ollama_provider(s: Settings) -> OllamaProvider:
+    """Build the separately selected local provider; it is not part of the cloud chain."""
+    return OllamaProvider(base_url=s.ollama_base_url, model=s.ollama_model,
+                          timeout_seconds=s.ollama_timeout_seconds)

@@ -11,7 +11,7 @@ from .settings import get_settings
 
 UIET = {
     "display_name": "UIET, Panjab University", "timezone": "Asia/Kolkata", "host_label": "Person to meet",
-    "required_fields": ["name", "phone", "host", "purpose"], "autoclose_time": "18:30",
+    "required_fields": ["name", "phone", "host", "purpose"], "autoclose_time": "18:30", "overstay_minutes": 180,
     "rules": [
         {"id": "phone_format", "type": "regex", "field": "phone", "pattern": r"\+91[6-9]\d{9}",
          "severity": "block", "message": "Phone number is not a valid Indian mobile number"},
@@ -28,7 +28,7 @@ UIET = {
 }
 GREENVIEW = {
     "display_name": "Greenview Residents' Society", "timezone": "Asia/Kolkata", "host_label": "Resident / flat",
-    "required_fields": ["name", "host", "purpose"], "autoclose_time": "23:30",   # phone optional here
+    "required_fields": ["name", "host", "purpose"], "autoclose_time": "23:30", "overstay_minutes": 360,   # phone optional here
     "rules": [
         {"id": "phone_format", "type": "regex", "field": "phone", "pattern": r"\+91[6-9]\d{9}",
          "severity": "block", "message": "Phone number is not a valid Indian mobile number"},
@@ -59,7 +59,7 @@ def seed(pool) -> None:
         for tid, cfg in (("uiet", UIET), ("greenview", GREENVIEW)):
             TenantConfig.model_validate(cfg)                       # fail loudly if a config is wrong
             conn.execute("INSERT INTO tenants (id, name, config) VALUES (%s,%s,%s) "
-                         "ON CONFLICT (id) DO UPDATE SET config = EXCLUDED.config, name = EXCLUDED.name",
+                         "ON CONFLICT (id) DO NOTHING",
                          (tid, cfg["display_name"], Jsonb(cfg)))
             for role in ("guard", "admin"):
                 conn.execute("INSERT INTO users (tenant_id, username, password_hash, role) VALUES (%s,%s,%s,%s) "

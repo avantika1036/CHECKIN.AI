@@ -13,6 +13,7 @@ Two kinds of guard are simulated for (B):
     python -m eval.fault_injection
 """
 import copy
+import uuid
 from collections import defaultdict
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -109,6 +110,7 @@ def run(pool, cases) -> dict:
     cp = make_pool(autocommit=True); cp.open()
     saver = PostgresSaver(cp); saver.setup()
     stats = defaultdict(lambda: defaultdict(int))
+    batch = uuid.uuid4().hex[:8]       # run ids must be unique per execution: a re-used id would resume an OLD saved run
     registrations = [c for c in cases if c["gold"]["intent"] == "register_visitor"]
     try:
         for cname, corrupt in CORRUPTIONS.items():
@@ -126,7 +128,7 @@ def run(pool, cases) -> dict:
                     reset_activity(pool)
                     graph = build_graph(pool, saver, FakeProvider(lambda _u, o=output: o), get_settings(),
                                         clock=lambda: NOW)
-                    our_pipeline(graph, case, output, mode == "attentive", f"{cname}-{case['id']}-{mode}")
+                    our_pipeline(graph, case, output, mode == "attentive", f"{batch}-{cname}-{case['id']}-{mode}")
                     rows = fetch_visits(pool)
                     bad = any(is_bad(r, case["gold"], spoken) for r in rows)
                     s[f"{mode}_bad"] += bad

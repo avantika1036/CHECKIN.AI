@@ -24,8 +24,6 @@ SENTENCES = [
 ]
 
 if __name__ == "__main__":
-    if hasattr(sys.stdout, "reconfigure"):
-        sys.stdout.reconfigure(encoding="utf-8")
     s = get_settings()
     provider = build_provider(s)
     if provider is None:

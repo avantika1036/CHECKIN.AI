@@ -81,6 +81,19 @@ def test_returning_visitor_is_linked_by_phone_not_duplicated(seeded):
     assert count(seeded, "visitors") == 1 and count(seeded, "visits") == 2
 
 
+def test_returning_phone_with_a_different_name_is_refused(seeded):
+    register(seeded, key="first")
+    with pytest.raises(commit.CommitRefused) as e:
+        register(seeded, key="mismatch", fields={**FIELDS, "name": "Jeevanjot"})
+    assert e.value.outcome == "identity_conflict"
+    assert count(seeded, "visitors") == 1 and count(seeded, "visits") == 1
+    with seeded.connection() as c:
+        visitor = c.execute("SELECT name FROM visitors").fetchone()
+        events = [r["event_type"] for r in c.execute("SELECT event_type FROM audit_log ORDER BY seq")]
+    assert visitor["name"] == "Rahul Sharma"
+    assert events == ["visit.registered", "commit.refused"]
+
+
 def test_checkout_and_repeat(seeded):
     r = register(seeded)
     out = commit.commit_checkout(seeded, tenant_id="uiet", actor="g", visit_id=r["visit_id"])
