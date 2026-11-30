@@ -1,0 +1,45 @@
+services:
+  - type: web
+    name: checkin-api
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: Dockerfile
+    plan: free
+    healthCheckPath: /docs
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: checkin-db
+          property: connectionString
+      - key: AUTO_SEED
+        value: "false"
+      - key: LLM_PROVIDER
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: SEED_PASSWORD
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+
+  - type: web
+    name: checkin-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /api/*
+        destination: https://checkin-api.onrender.com/api/:splat
+      - type: rewrite
+        source: /*
+        destination: /index.html
+
+databases:
+  - name: checkin-db
+    plan: free
