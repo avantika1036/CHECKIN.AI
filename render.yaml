@@ -35,7 +35,7 @@ services:
     routes:
       - type: rewrite
         source: /api/*
-        destination: https://checkin-api.onrender.com/api/:splat
+        destination: https://checkin-api-fqst.onrender.com/api/:splat
       - type: rewrite
         source: /*
         destination: /index.html
